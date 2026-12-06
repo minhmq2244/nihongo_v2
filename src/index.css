@@ -1,0 +1,893 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Be Vietnam Pro', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, system-ui, sans-serif;
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-sub: var(--c-sub);
+  --color-accent: var(--c-accent);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-cta: var(--c-cta);
+  --color-on-cta: var(--c-on-cta);
+  --color-ok: var(--c-ok);
+  --color-ok-soft: var(--c-ok-soft);
+  --color-bad: var(--c-bad);
+  --color-bad-soft: var(--c-bad-soft);
+  --color-warn: var(--c-warn);
+  --color-warn-soft: var(--c-warn-soft);
+  --color-violet: var(--c-violet);
+  --color-violet-soft: var(--c-violet-soft);
+}
+
+:root {
+  --c-bg: #f5f7fb;
+  --c-surface: #ffffff;
+  --c-muted: #edf1f7;
+  --c-line: #dfe5ef;
+  --c-ink: #172033;
+  --c-sub: #596579;
+  --c-accent: #3157c7;
+  --c-accent-soft: #e8edff;
+  --c-cta: #ffd43b;
+  --c-on-cta: #4c3900;
+  --c-ok: #0b7a5c;
+  --c-ok-soft: #e6fcf5;
+  --c-bad: #c92a2a;
+  --c-bad-soft: #fff0f0;
+  --c-warn: #a8590c;
+  --c-warn-soft: #fff4e6;
+  --c-violet: #5f3dc4;
+  --c-violet-soft: #f3f0ff;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #11141b;
+  --c-surface: #1a1e28;
+  --c-muted: #232835;
+  --c-line: #2e3444;
+  --c-ink: #e8ebf2;
+  --c-sub: #9aa3b5;
+  --c-accent: #7c9cff;
+  --c-accent-soft: #222b4a;
+  --c-cta: #ffd43b;
+  --c-on-cta: #3d2d00;
+  --c-ok: #4fd1a5;
+  --c-ok-soft: #143029;
+  --c-bad: #ff8787;
+  --c-bad-soft: #3a1f23;
+  --c-warn: #ffb35c;
+  --c-warn-soft: #3a2c17;
+  --c-violet: #b197fc;
+  --c-violet-soft: #2a2347;
+  color-scheme: dark;
+}
+
+html {
+  font-size: 17px;
+}
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
+}
+html.fs-sm {
+  font-size: 15px;
+}
+html.fs-lg {
+  font-size: 20px;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 15% -10%, color-mix(in srgb, var(--c-accent-soft) 72%, transparent), transparent 32rem),
+    var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--c-accent) 65%, transparent);
+  outline-offset: 3px;
+}
+
+ruby {
+  ruby-align: center;
+  ruby-position: over;
+}
+
+rt {
+  font-size: 0.68em;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--c-sub);
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+.dark rt {
+  color: #9cb4dd;
+}
+.no-furi rt {
+  display: none;
+}
+.no-furi rt.keep-furi,
+.no-furi .keep-furi rt,
+.no-furi ruby.keep-furi rt {
+  display: ruby-text !important;
+}
+
+ruby.keep-furi {
+  border-bottom: 2px dotted var(--c-accent);
+  padding-bottom: 1px;
+}
+
+ruby.ruby-interactive {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+ruby.ruby-interactive:hover {
+  background-color: var(--c-accent-soft);
+}
+
+/* Rendered textbook markdown */
+.prose-jp {
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+.prose-jp h1,
+.prose-jp h2,
+.prose-jp h3,
+.prose-jp h4 {
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.4em 0 0.6em;
+}
+.prose-jp h1 {
+  font-size: 1.6rem;
+}
+.prose-jp h2 {
+  font-size: 1.35rem;
+}
+.prose-jp h3 {
+  font-size: 1.2rem;
+}
+.prose-jp h4 {
+  font-size: 1.08rem;
+}
+.prose-jp p {
+  margin: 0.6em 0;
+}
+.prose-jp ul,
+.prose-jp ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+.prose-jp ul {
+  list-style: disc;
+}
+.prose-jp ol {
+  list-style: decimal;
+}
+.prose-jp blockquote {
+  border-left: 3px solid var(--c-accent);
+  background: var(--c-muted);
+  margin: 0.8em 0;
+  padding: 0.5em 1em;
+  border-radius: 0 8px 8px 0;
+}
+.prose-jp code {
+  background: var(--c-muted);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+  font-family: inherit;
+}
+.prose-jp pre {
+  background: var(--c-muted);
+  border-radius: 8px;
+  padding: 0.8em 1em;
+  overflow-x: auto;
+  line-height: 2;
+}
+.prose-jp pre code {
+  background: none;
+  padding: 0;
+}
+.prose-jp .table-wrap {
+  overflow-x: auto;
+  margin: 0.8em 0;
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+}
+.prose-jp table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 1.05rem;
+}
+.prose-jp th,
+.prose-jp td {
+  border-bottom: 1px solid var(--c-line);
+  padding: 0.65em 0.9em;
+  text-align: left;
+  vertical-align: top;
+}
+.prose-jp th {
+  background: var(--c-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.prose-jp tr:last-child td {
+  border-bottom: none;
+}
+.prose-jp hr {
+  border: none;
+  border-top: 1px solid var(--c-line);
+  margin: 1.5em 0;
+}
+.prose-jp [data-speak] {
+  cursor: pointer;
+}
+.prose-jp [data-speak]:hover {
+  color: var(--c-accent);
+}
+
+/* Self-test on vocab tables: hide meaning or word until the cell is clicked */
+.hide-mean td.vm:not(.reveal):not(.reveal-mean),
+.hide-word td.vw:not(.reveal):not(.reveal-word),
+.hide-word td.vf:not(.reveal):not(.reveal-word) {
+  color: transparent;
+  background: var(--c-muted);
+  cursor: pointer;
+}
+.hide-mean td.vm:not(.reveal):not(.reveal-mean) *,
+.hide-word td.vw:not(.reveal):not(.reveal-word) *,
+.hide-word td.vf:not(.reveal):not(.reveal-word) * {
+  color: transparent !important;
+  border-color: transparent !important;
+  background: transparent !important;
+}
+.hide-mean td.vm:not(.reveal):not(.reveal-mean) rt,
+.hide-word td.vw:not(.reveal):not(.reveal-word) rt,
+.hide-word td.vf:not(.reveal):not(.reveal-word) rt {
+  visibility: hidden;
+}
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp,
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-romaji {
+  color: transparent !important;
+  background: var(--c-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp *,
+.hide-word td.vex:not(.reveal):not(.reveal-word) .vex-jp rt {
+  color: transparent !important;
+  visibility: hidden;
+}
+.hide-mean td.vex:not(.reveal):not(.reveal-mean) .vex-vn {
+  color: transparent !important;
+  background: var(--c-muted);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Unified 4-column Vocab & Verb table (Từ đó | Nghĩa | Công thức sử dụng | Ví dụ cụ thể) */
+.prose-jp table.vocab-4col {
+  table-layout: fixed;
+  width: 100%;
+  font-size: 0.96rem;
+}
+.prose-jp table.vocab-4col th.col-word {
+  width: 22%;
+}
+.prose-jp table.vocab-4col th.col-mean {
+  width: 20%;
+}
+.prose-jp table.vocab-4col th.col-form {
+  width: 26%;
+}
+.prose-jp table.vocab-4col th.col-ex {
+  width: 32%;
+}
+.prose-jp table.vocab-4col th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--c-sub);
+}
+.prose-jp table.vocab-4col td {
+  padding: 0.75rem 0.85rem;
+  overflow-wrap: anywhere;
+}
+.prose-jp table.vocab-4col tbody tr:hover {
+  background: color-mix(in srgb, var(--c-accent-soft) 24%, transparent);
+}
+.prose-jp .nowrap {
+  white-space: nowrap;
+}
+.prose-jp .vw-main {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--c-ink);
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.prose-jp .vw-sub {
+  margin-top: 0.12rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--c-sub);
+  word-break: keep-all;
+}
+.prose-jp .vw-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.prose-jp .vw-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  background: var(--c-muted);
+  padding: 0.12rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--c-sub);
+}
+.prose-jp .vd-open-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--c-accent-soft) 65%, transparent);
+  padding: 0.14rem 0.5rem;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--c-accent);
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.prose-jp .vd-open-btn:hover {
+  filter: brightness(0.95);
+}
+.prose-jp .vd-open-btn:active {
+  transform: scale(0.97);
+}
+.prose-jp .vf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.35rem;
+}
+.prose-jp .vp-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 35%, transparent);
+  background: color-mix(in srgb, var(--c-accent-soft) 70%, transparent);
+  padding: 0.08rem 0.42rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--c-accent);
+}
+.prose-jp .vp-chip[data-p='に'] {
+  color: var(--c-ok);
+  background: var(--c-ok-soft);
+  border-color: color-mix(in srgb, var(--c-ok) 35%, transparent);
+}
+.prose-jp .vp-chip[data-p='で'] {
+  color: var(--c-violet);
+  background: var(--c-violet-soft);
+  border-color: color-mix(in srgb, var(--c-violet) 35%, transparent);
+}
+.prose-jp .vp-chip[data-p='が'],
+.prose-jp .vp-chip[data-p='へ'] {
+  color: var(--c-warn);
+  background: var(--c-warn-soft);
+  border-color: color-mix(in srgb, var(--c-warn) 35%, transparent);
+}
+.prose-jp .vf-pattern,
+.prose-jp .vf-note {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--c-ink);
+}
+.prose-jp .vf-conjs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+.prose-jp .vf-conj {
+  border-radius: 6px;
+  border: 1px solid var(--c-line);
+  background: var(--c-surface);
+  padding: 0.1rem 0.45rem;
+  font-size: 0.78rem;
+  color: var(--c-sub);
+}
+.prose-jp .vex-jp {
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--c-ink);
+  line-height: 1.5;
+}
+.prose-jp .vex-romaji {
+  margin-top: 0.14rem;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: var(--c-accent);
+  opacity: 0.88;
+  line-height: 1.35;
+}
+.prose-jp .vex-vn {
+  margin-top: 0.22rem;
+  font-size: 0.83rem;
+  color: var(--c-sub);
+  line-height: 1.45;
+}
+.prose-jp .vex-spk {
+  font-size: 0.78em;
+  opacity: 0.72;
+  margin-left: 0.15rem;
+}
+.prose-jp .v-empty {
+  color: var(--c-sub);
+  opacity: 0.5;
+}
+
+@media (max-width: 767px) {
+  .prose-jp .table-wrap:has(table.vocab-4col) {
+    border: none;
+    overflow: visible;
+    background: transparent;
+  }
+  .prose-jp table.vocab-4col {
+    table-layout: auto;
+  }
+  .prose-jp table.vocab-4col thead {
+    display: none;
+  }
+  .prose-jp table.vocab-4col tbody,
+  .prose-jp table.vocab-4col tr,
+  .prose-jp table.vocab-4col td {
+    display: block;
+    width: 100%;
+  }
+  .prose-jp table.vocab-4col tbody tr {
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--c-line);
+    border-radius: 0.85rem;
+    background: var(--c-surface);
+    padding: 0.65rem 0.85rem;
+  }
+  .prose-jp table.vocab-4col td {
+    border-bottom: 1px dashed color-mix(in srgb, var(--c-line) 75%, transparent);
+    padding: 0.45rem 0;
+  }
+  .prose-jp table.vocab-4col td:last-child {
+    border-bottom: none;
+    padding-bottom: 0.1rem;
+  }
+  .prose-jp table.vocab-4col td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--c-sub);
+    margin-bottom: 0.18rem;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* Detailed verb notes injected under verb rows in theory tables */
+tr.verb-detail > td {
+  padding-top: 0;
+  background: transparent;
+}
+details.vd > summary {
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--c-accent);
+  padding: 0.25rem 0;
+}
+details.vd > summary:hover {
+  text-decoration: underline;
+}
+.vd-body {
+  margin: 0.5rem 0 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--c-line);
+  border-radius: 1rem;
+  background: var(--c-surface);
+  white-space: normal;
+}
+.vd-body .vd-type {
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.vd-body .vd-h {
+  margin-top: 0.85rem;
+  margin-bottom: 0.2rem;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--c-accent);
+}
+.vd-body .vd-h.vd-bad {
+  color: var(--c-bad);
+}
+.vd-body ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.vd-body .vd-particle {
+  margin-top: 0.75rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid color-mix(in srgb, var(--c-warn) 40%, transparent);
+  border-radius: 0.75rem;
+  background: var(--c-warn-soft);
+}
+.vd-body .vd-particle .vd-h {
+  margin-top: 0;
+  color: var(--c-warn);
+}
+.vd-body .vd-ex {
+  list-style: decimal;
+  padding-left: 1.5rem;
+}
+.vd-body .vd-ex li {
+  margin: 0.4rem 0;
+}
+.vd-body .vd-jp {
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.vd-body .vd-jp:hover {
+  color: var(--c-accent);
+}
+.vd-body .vd-vn {
+  color: var(--c-sub);
+  font-size: 0.9rem;
+}
+/* keep the verb note as wide as the visible table area, even when the table scrolls sideways */
+.prose-jp .table-wrap {
+  container-type: inline-size;
+}
+details.vd {
+  position: sticky;
+  left: 0;
+  width: calc(100cqw - 1.5rem);
+}
+
+/* Verb Story (Inside details.vd) */
+.vd-body .vd-story {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1.5px solid color-mix(in srgb, var(--c-accent) 35%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--c-accent-soft) 40%, var(--c-surface));
+}
+.vd-body .vd-story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.vd-body .vd-story-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--c-accent);
+}
+.vd-body .vd-story-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--c-accent);
+  background: var(--c-accent-soft);
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--c-accent) 25%, transparent);
+}
+.vd-body .vd-story-jp {
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: var(--c-ink);
+  cursor: pointer;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.vd-body .vd-story-jp:hover {
+  border-color: var(--c-accent);
+}
+.vd-body .vd-story-jp strong {
+  color: var(--c-accent);
+  font-weight: 800;
+  background: color-mix(in srgb, var(--c-accent) 15%, transparent);
+  padding: 0.05rem 0.35rem;
+  border-radius: 0.35rem;
+  margin: 0 0.1rem;
+}
+.vd-body .vd-story-vn {
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--c-sub);
+}
+.vd-audio-btn {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+  vertical-align: middle;
+}
+.vd-body .vd-story-jp:hover .vd-audio-btn {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Verb Summary Stories Section (at the end of vocabulary section) */
+.vd-summary-section {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1.5px solid color-mix(in srgb, var(--c-accent) 30%, var(--c-line));
+  border-radius: 1.25rem;
+  background: var(--c-surface);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+}
+.vd-summary-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--c-line);
+}
+.vd-summary-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-accent);
+  background: var(--c-accent-soft);
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  margin-bottom: 0.4rem;
+}
+.vd-summary-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--c-ink);
+  margin-top: 0.2rem;
+}
+.vd-summary-desc {
+  margin-top: 0.35rem;
+  font-size: 0.92rem;
+  color: var(--c-sub);
+  line-height: 1.5;
+}
+.vd-summary-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) {
+  .vd-summary-grid {
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  }
+}
+.vd-summary-card {
+  padding: 1.15rem 1.25rem;
+  border-radius: 1rem;
+  border: 1px solid var(--c-line);
+  background: var(--c-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.vd-summary-card:hover {
+  border-color: var(--c-accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.vd-summary-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.vd-summary-card-verb {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--c-ink);
+}
+.vd-summary-card-type {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--c-sub);
+  background: var(--c-muted);
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+}
+.vd-summary-card-meaning {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--c-accent);
+}
+.vd-summary-card-particles {
+  font-size: 0.84rem;
+  color: var(--c-sub);
+  background: var(--c-warn-soft);
+  border-left: 3px solid var(--c-warn);
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.35rem;
+  line-height: 1.45;
+}
+.vd-particle-tag {
+  font-weight: 700;
+  color: var(--c-warn);
+  margin-right: 0.25rem;
+}
+.vd-summary-card-jp {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--c-ink);
+  cursor: pointer;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.6rem;
+  background: var(--c-surface);
+  border: 1px solid var(--c-line);
+  transition: border-color 0.15s ease;
+}
+.vd-summary-card-jp:hover {
+  border-color: var(--c-accent);
+}
+.vd-summary-card-jp strong {
+  color: var(--c-accent);
+  font-weight: 800;
+  background: color-mix(in srgb, var(--c-accent) 15%, transparent);
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.3rem;
+}
+.vd-summary-card-vn {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--c-sub);
+}
+
+/* ==========================================================================
+   Quizlet-style 3D Flashcard Animations
+   ========================================================================== */
+
+.quizlet-perspective {
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
+}
+
+.quizlet-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 20rem;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.25, 1);
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .quizlet-card-inner {
+    min-height: 23rem;
+  }
+}
+
+.quizlet-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.quizlet-card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 1.5rem;
+  background-color: var(--c-surface);
+  border: 1px solid var(--c-line);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.quizlet-perspective:hover .quizlet-card-face {
+  border-color: color-mix(in srgb, var(--c-accent) 45%, var(--c-line));
+  box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+}
+
+.quizlet-card-face-front {
+  transform: rotateY(0deg) translateZ(1px);
+  -webkit-transform: rotateY(0deg) translateZ(1px);
+  z-index: 2;
+}
+
+.quizlet-card-face-back {
+  transform: rotateY(180deg) translateZ(1px);
+  -webkit-transform: rotateY(180deg) translateZ(1px);
+}
+
+/* Slide animation when switching between cards */
+@keyframes quizletSlideRight {
+  0% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes quizletSlideLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.quizlet-slide-next {
+  animation: quizletSlideRight 0.26s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+.quizlet-slide-prev {
+  animation: quizletSlideLeft 0.26s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+
+.quizlet-drag-container {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.quizlet-drag-container:active {
+  cursor: grabbing;
+}
